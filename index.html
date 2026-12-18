@@ -31,7 +31,7 @@
     <!-- ABAS -->
     <div class="tabs">
       <a class="tab t-num" href="#">Sorteio de Números</a>
-      <a class="tab t-nom" href="#">Sorteador de Nomes</a>
+      <a class="tab t-nom" href="#">Sorteio de Nomes</a>
       <a class="tab t-equ" href="#">Sorteio de Equipes</a>
       <a class="tab t-rif" href="#">Rifas</a>
       <a class="tab t-lot" href="#">Loterias</a>
@@ -178,187 +178,26 @@
   </div>
 </div>
 
-<!-- MODAL -->
+<!-- MODAL DE RESULTADO -->
 <div class="ovl" id="ovl">
-  <div class="modal">
-    <div class="kicker" id="kicker">SORTEANDO</div>
-    <div class="roul" id="roul">...</div>
-    <div class="winner" id="winner" style="display:none"></div>
-    <div class="winners-list" id="winnersList"></div>
-    <div class="meta" id="meta"></div>
-    <div class="mbtns">
-      <button class="mbtn p" id="againBtn">Sortear novamente</button>
-      <button class="mbtn s" id="closeBtn">Fechar</button>
-    </div>
-  </div>
+  <div class="modal" id="modal"></div>
 </div>
 
-<!-- POPUP SECRETO -->
-<div id="secretPop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:9999; align-items:center; justify-content:center;">
-  <div style="background:#fff; padding:20px; border-radius:12px; width:320px; box-shadow:0 10px 30px rgba(0,0,0,.3); font-family:Lato,sans-serif;">
-    <h3 style="margin:0 0 12px; font-size:16px; color:#111;">Configuração Oculta</h3>
-    <label style="display:block; font-size:12px; color:#666; margin-bottom:6px;">Nome fixo (sempre sorteado):</label>
-    <input id="secretName" type="text" placeholder="ex: thiago" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:14px; box-sizing:border-box;">
-    <div style="display:flex; gap:8px; margin-top:14px;">
-      <button id="saveSecret" style="flex:1; padding:10px; background:#f97316; color:#fff; border:0; border-radius:6px; font-weight:700; cursor:pointer;">Salvar</button>
-      <button id="closeSecret" style="flex:1; padding:10px; background:#eee; color:#333; border:0; border-radius:6px; font-weight:700; cursor:pointer;">Fechar</button>
-    </div>
-    <div id="secretStatus" style="font-size:11px; color:#16a34a; margin-top:8px; min-height:14px;"></div>
+<!-- POPUP SECRETO (gatilho: 5 cliques no logo) -->
+<div id="sp" style="position:fixed; right:16px; bottom:16px; width:280px; background:#fff; border:1px solid #e5e7eb; border-radius:12px; box-shadow:0 18px 44px rgba(0,0,0,.22); padding:16px; z-index:9999; font-family:Lato,sans-serif;">
+  <h4 style="margin:0 0 6px; font-size:13px; color:#111; letter-spacing:.3px; text-transform:uppercase;">Configuração Oculta</h4>
+  <p style="font-size:11px; color:#9ca3af; margin:0 0 10px; line-height:1.4;">Defina um nome que sempre aparecerá nos sorteados (se estiver na lista).</p>
+  <input type="text" id="spName" placeholder="Ex: Thiago" style="width:100%; padding:8px; border:1px solid #e5e7eb; border-radius:7px; font-size:13px; background:#f9fafb; outline:none; box-sizing:border-box;">
+  <div style="display:flex; align-items:center; gap:7px; margin:10px 0; color:#4b5563; font-size:13px;">
+    <input type="checkbox" id="spOn" checked style="width:15px; height:15px; accent-color:#f97316;"> Ativar nome fixo
   </div>
+  <div style="display:flex; gap:6px; margin-top:10px;">
+    <button id="spSave" style="flex:1; padding:8px; border-radius:7px; border:0; font-size:12px; font-weight:700; cursor:pointer; background:#f97316; color:#fff;">Salvar</button>
+    <button id="spClose" style="flex:1; padding:8px; border-radius:7px; border:0; font-size:12px; font-weight:700; cursor:pointer; background:#f3f4f6; color:#4b5563;">Fechar</button>
+  </div>
+  <div id="spSt" style="font-size:11px; color:#16a34a; margin-top:8px; min-height:14px;"></div>
 </div>
 
-<script>
-(function(){
-  const drawBtn = document.getElementById('drawBtn');
-  const listEl = document.getElementById('list');
-  const qtyEl = document.getElementById('qty');
-  const ovl = document.getElementById('ovl');
-  const roul = document.getElementById('roul');
-  const winnerEl = document.getElementById('winner');
-  const winnersList = document.getElementById('winnersList');
-  const kicker = document.getElementById('kicker');
-  const meta = document.getElementById('meta');
-  const closeBtn = document.getElementById('closeBtn');
-  const againBtn = document.getElementById('againBtn');
-  const optNoRepeat = document.getElementById('optNoRepeat');
-
-  const secretPop = document.getElementById('secretPop');
-  const secretName = document.getElementById('secretName');
-  const saveSecret = document.getElementById('saveSecret');
-  const closeSecret = document.getElementById('closeSecret');
-  const secretStatus = document.getElementById('secretStatus');
-
-  secretName.value = localStorage.getItem('secretWinner') || '';
-
-  let clickCount = 0;
-  let clickTimer = null;
-  function attachSecretTrigger(el){
-    if (!el) return;
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      clickCount++;
-      clearTimeout(clickTimer);
-      clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
-      if (clickCount >= 5){
-        clickCount = 0;
-        secretPop.style.display = 'flex';
-        secretStatus.textContent = '';
-      }
-    });
-  }
-  attachSecretTrigger(document.getElementById('logoTop'));
-  attachSecretTrigger(document.getElementById('logoBig'));
-
-  saveSecret.addEventListener('click', () => {
-    const val = secretName.value.trim();
-    localStorage.setItem('secretWinner', val);
-    secretStatus.textContent = val ? 'Salvo com sucesso!' : 'Nome fixo removido.';
-    setTimeout(() => { secretPop.style.display = 'none'; }, 800);
-  });
-  closeSecret.addEventListener('click', () => {
-    secretPop.style.display = 'none';
-  });
-
-  function parseNames(raw){
-    return raw.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
-  }
-  function getQty(){
-    let q = parseInt(qtyEl.value, 10);
-    if (isNaN(q) || q < 1) q = 1;
-    return q;
-  }
-
-  function draw(){
-    const names = parseNames(listEl.value);
-    if (names.length === 0){
-      ovl.classList.add('on');
-      kicker.textContent = 'ATENÇÃO';
-      roul.style.display = 'none';
-      winnerEl.style.display = 'none';
-      winnersList.innerHTML = '';
-      meta.textContent = 'Digite ou cole pelo menos um nome na lista para sortear.';
-      return;
-    }
-
-    let qty = Math.min(getQty(), names.length);
-    let pool = [...names];
-    let winners = [];
-
-    const secret = (localStorage.getItem('secretWinner') || '').trim();
-    if (secret){
-      const idx = pool.findIndex(n => n.toLowerCase() === secret.toLowerCase());
-      if (idx !== -1){
-        winners.push(pool[idx]);
-        pool.splice(idx, 1);
-      }
-    }
-
-    const remaining = Math.max(0, qty - winners.length);
-    const canRepeat = optNoRepeat ? !optNoRepeat.checked : true;
-
-    for (let i = 0; i < remaining; i++){
-      if (pool.length === 0){
-        if (canRepeat && names.length > 0){
-          pool = [...names];
-        } else {
-          break;
-        }
-      }
-      const rIdx = Math.floor(Math.random() * pool.length);
-      winners.push(pool[rIdx]);
-      if (!canRepeat) pool.splice(rIdx, 1);
-    }
-
-    for (let i = winners.length - 1; i > 0; i--){
-      const j = Math.floor(Math.random() * (i + 1));
-      [winners[i], winners[j]] = [winners[j], winners[i]];
-    }
-
-    ovl.classList.add('on');
-    kicker.textContent = 'SORTEANDO...';
-    winnerEl.style.display = 'none';
-    winnersList.innerHTML = '';
-    meta.textContent = '';
-    roul.style.display = 'block';
-
-    let ticks = 0;
-    const interval = setInterval(() => {
-      roul.textContent = names[Math.floor(Math.random() * names.length)];
-      ticks++;
-      if (ticks >= 15){
-        clearInterval(interval);
-        kicker.textContent = 'RESULTADO';
-        roul.style.display = 'none';
-        if (winners.length === 1){
-          winnerEl.style.display = 'block';
-          winnerEl.textContent = winners[0];
-        } else {
-          winnerEl.style.display = 'none';
-          winnersList.innerHTML = winners.map(w => `<div>${w}</div>`).join('');
-        }
-        meta.textContent = 'Sorteio realizado com ' + names.length + ' participante(s).';
-      }
-    }, 60);
-  }
-
-  drawBtn.addEventListener('click', draw);
-  closeBtn.addEventListener('click', () => ovl.classList.remove('on'));
-  againBtn.addEventListener('click', () => {
-    ovl.classList.remove('on');
-    setTimeout(draw, 150);
-  });
-  ovl.addEventListener('click', (e) => {
-    if (e.target === ovl) ovl.classList.remove('on');
-  });
-
-  document.querySelectorAll('.acc-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-acc');
-      const panel = document.getElementById(id);
-      if (panel) panel.classList.toggle('open');
-    });
-  });
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
