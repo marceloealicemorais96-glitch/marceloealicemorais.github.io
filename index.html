@@ -1,26 +1,35 @@
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteador de Nomes Online | Sorteador.com.br - O Site de Sorteios Nº1 do Brasil</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f97316'/><text x='16' y='23' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
 <div class="wrap">
   <div class="chrome">
     <div class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div>
     <div class="urlbar">
-      <svg width="11" height="12" viewBox="0 0 24 24" fill="#5f6368"><path d="M17 9V7a5 5 0 00-10 0v2H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2zm-8-2a3 3 0 016 0v2H9z"></path></svg>
+      <svg width="11" height="12" viewBox="0 0 24 24" fill="#5f6368"><path d="M17 9V7a5 5 0 00-10 0v2H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2zm-8-2a3 3 0 016 0v2H9z"/></svg>
       <span><span class="host">sorteador.com.br</span><span class="path">/sorteio-de-nomes</span></span>
-      <svg class="star" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.4 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"></path></svg>
+      <svg class="star" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.4 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg>
     </div>
   </div>
 
   <div class="page">
     <div class="topbar">
       <button class="menu-btn">
-        <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor"><path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor"><path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/></svg>
         MENU
       </button>
-      <a href="#" class="logo" id="logoTop"><b>sorteador</b><span>.com.br</span></a>
+      <a href="#" class="logo" id="logoTop"><b class="brand">sorteador</b><span class="brand-suffix">.com.br</span></a>
       <div class="icons">
-        <button aria-label="Pesquisar"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></button>
+        <button aria-label="Pesquisar"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button>
         <button aria-label="Idioma"><i class="flag"></i></button>
-        <button aria-label="Tema"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.4 15.4A9 9 0 018.6 3.6 9 9 0 1012 21a9 9 0 008.4-5.6z"></path></svg></button>
-        <button aria-label="Conta"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M5 21a7 7 0 0114 0"></path></svg></button>
+        <button aria-label="Tema"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.4 15.4A9 9 0 018.6 3.6 9 9 0 1012 21a9 9 0 008.4-5.6z"/></svg></button>
+        <button aria-label="Conta"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0114 0"/></svg></button>
       </div>
     </div>
 
@@ -35,9 +44,9 @@
     </div>
 
     <div class="hero">
-      <div class="logo-big" id="logoBig">sorteador<span>.com.br</span></div>
+      <div class="logo-big" id="logoBig"><span class="brand">sorteador</span><span class="brand-suffix">.com.br</span></div>
       <div class="logo-sub">sorteios online</div>
-      <h1>Sorteador de Nomes Online</h1>
+      <h1 id="h1">Sorteador de Nomes Online</h1>
 
       <div class="lead">
         Sortear <input type="number" id="qty" value="1" min="1" max="999"> item da lista abaixo:
@@ -51,17 +60,17 @@
 
       <div class="acc">
         <button class="acc-btn" data-acc="p1">Opções do Sorteio
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"></path></svg>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
         </button>
         <div class="acc-panel" id="p1">
           <label><input type="checkbox" id="optCount"> Contagem regressiva antes do resultado</label>
           <label><input type="checkbox" id="optNoRepeat"> Sortear sem repetir (remove o nome sorteado da lista)</label>
         </div>
         <button class="acc-btn" data-acc="p2">Qual o critério de separação
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"></path></svg>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
         </button>
         <div class="acc-panel" id="p2">
-          <label><input type="radio" name="sep" checked=""> Vírgula ou quebra de linha</label>
+          <label><input type="radio" name="sep" checked> Vírgula ou quebra de linha</label>
           <label><input type="radio" name="sep"> Ponto e vírgula</label>
           <label><input type="radio" name="sep"> Um item por linha</label>
         </div>
@@ -88,11 +97,11 @@
           <div>
             <h3>Quando Usar o Sorteador de Nomes</h3>
             <ul class="checks">
-              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"></path></svg><span>Sorteio de Amigo Secreto para festas e confraternizações</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"></path></svg><span>Promoções e concursos em redes sociais</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"></path></svg><span>Rifas e bingos beneficentes</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"></path></svg><span>Divisão de grupos e equipes de trabalho</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"></path></svg><span>Sorteio de brindes em eventos e lives</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg><span>Sorteio de Amigo Secreto para festas e confraternizações</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg><span>Promoções e concursos em redes sociais</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg><span>Rifas e bingos beneficentes</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg><span>Divisão de grupos e equipes de trabalho</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg><span>Sorteio de brindes em eventos e lives</span></li>
             </ul>
           </div>
         </div>
@@ -100,10 +109,10 @@
         <hr>
         <h3>Recursos do Sorteador de Nomes</h3>
         <div class="feat">
-          <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>100% gratuito e sem limite de participantes</div>
-          <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Importação de listas via arquivo CSV ou TXT</div>
-          <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Opção de salvar e compartilhar o resultado</div>
-          <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Contagem regressiva para mais emoção no sorteio</div>
+          <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>100% gratuito e sem limite de participantes</div>
+          <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Importação de listas via arquivo CSV ou TXT</div>
+          <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Opção de salvar e compartilhar o resultado</div>
+          <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Contagem regressiva para mais emoção no sorteio</div>
         </div>
 
         <hr>
@@ -136,13 +145,13 @@
 
         <hr>
         <h3>Perguntas Frequentes</h3>
-        <details><summary>O sorteador de nomes é realmente grátis?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><p>Sim, o Sorteador.com.br é 100% gratuito. Você pode fazer sorteios de nomes ilimitados sem pagar nada.</p></details>
-        <details><summary>Posso usar para fazer amigo secreto online?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><p>Sim! O sorteador de nomes é perfeito para amigo secreto. Basta inserir os nomes dos participantes e sortear.</p></details>
-        <details><summary>O sorteio é realmente aleatório?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><p>Sim, utilizamos algoritmos de geração de números aleatórios criptograficamente seguros para garantir resultados justos.</p></details>
-        <details><summary>Posso salvar e compartilhar o resultado?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><p>Sim, após o sorteio você pode salvar o resultado e compartilhar o link com os participantes.</p></details>
-        <details><summary>Quantos nomes posso sortear de uma vez?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><p>Não há limite! Você pode adicionar quantos nomes quiser e sortear a quantidade que precisar.</p></details>
-        <details><summary>Posso sortear vários nomes sem repetir?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><p>Sim. Escolha quantos nomes quer sortear e deixe a opção de repetição desligada: cada nome só pode ser sorteado uma vez.</p></details>
-        <details><summary>Como sortear nomes de uma planilha ou arquivo?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><p>Copie a coluna da planilha e cole na caixa de nomes (um por linha) ou arraste um arquivo TXT ou CSV.</p></details>
+        <details><summary>O sorteador de nomes é realmente grátis?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary><p>Sim, o Sorteador.com.br é 100% gratuito. Você pode fazer sorteios de nomes ilimitados sem pagar nada.</p></details>
+        <details><summary>Posso usar para fazer amigo secreto online?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary><p>Sim! O sorteador de nomes é perfeito para amigo secreto. Basta inserir os nomes dos participantes e sortear.</p></details>
+        <details><summary>O sorteio é realmente aleatório?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary><p>Sim, utilizamos algoritmos de geração de números aleatórios criptograficamente seguros para garantir resultados justos.</p></details>
+        <details><summary>Posso salvar e compartilhar o resultado?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary><p>Sim, após o sorteio você pode salvar o resultado e compartilhar o link com os participantes.</p></details>
+        <details><summary>Quantos nomes posso sortear de uma vez?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary><p>Não há limite! Você pode adicionar quantos nomes quiser e sortear a quantidade que precisar.</p></details>
+        <details><summary>Posso sortear vários nomes sem repetir?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary><p>Sim. Escolha quantos nomes quer sortear e deixe a opção de repetição desligada: cada nome só pode ser sorteado uma vez.</p></details>
+        <details><summary>Como sortear nomes de uma planilha ou arquivo?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary><p>Copie a coluna da planilha e cole na caixa de nomes (um por linha) ou arraste um arquivo TXT ou CSV.</p></details>
       </div>
     </main>
 
@@ -154,34 +163,5 @@
       </div>
       <div class="fbot">
         <div class="social">
-          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"></path></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.8s0 3.5-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.5 2.2 15.1 2.2 12s0-3.5.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1 .1-1.5.2-1.8.3-.4.2-.7.4-1 .6-.3.3-.5.6-.6 1-.1.3-.2.8-.3 1.8-.1 1.2-.1 1.6-.1 4.2s0 3 .1 4.2c.1 1 .2 1.5.3 1.8.2.4.4.7.6 1 .3.3.6.5 1 .6.3.1.8.2 1.8.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1-.1 1.5-.2 1.8-.3.4-.2.7-.4 1-.6.3-.3.5-.6.6-1 .1-.3.2-.8.3-1.8.1-1.2.1-1.6.1-4.2s0-3-.1-4.2c-.1-1-.2-1.5-.3-1.8-.2-.4-.4-.7-.6-1-.3-.3-.6-.5-1-.6-.3-.1-.8-.2-1.8-.3-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8a3.1 3.1 0 100-6.2 3.1 3.1 0 000 6.2zm6.3-8.2a1.15 1.15 0 11-2.3 0 1.15 1.15 0 012.3 0z"></path></svg>
-          <svg viewBox="0 0 24 24"><path d="M8.3 20.3c7.5 0 11.7-6.3 11.7-11.7v-.5A8.3 8.3 0 0022 5.9a8.2 8.2 0 01-2.4.6 4.1 4.1 0 001.8-2.2 8.2 8.2 0 01-2.6 1 4.1 4.1 0 00-7 3.7A11.6 11.6 0 012.8 4.7a4.1 4.1 0 001.3 5.5A4 4 0 012.8 9.7v.1a4.1 4.1 0 003.3 4 4.1 4.1 0 01-1.9.1 4.1 4.1 0 003.9 2.8A8.2 8.2 0 012 18.4a11.6 11.6 0 006.3 1.9z"></path></svg>
-          <svg viewBox="0 0 16 16"><path d="M8 2c2.7 0 4.5 0 5.1.1.5.1.8.2 1 .5.3.2.4.5.5 1 .1.6.1 2.4.1 4.4s0 3.8-.1 4.4c-.1.5-.2.8-.5 1-.2.3-.5.4-1 .5-.6.1-2.4.1-5.1.1s-4.5 0-5.1-.1c-.5-.1-.8-.2-1-.5-.3-.2-.4-.5-.5-1C1.3 11.8 1.3 10 1.3 8s0-3.8.1-4.4c.1-.5.2-.8.5-1 .2-.3.5-.4 1-.5C3.5 2 5.3 2 8 2zM6.4 5.2v5.6L11.2 8 6.4 5.2z"></path></svg>
-        </div>
-        © 2026 <a href="#">Sorteador.com.br</a>™<br>Todos os direitos reservados.<br>
-        <b>Razão Social</b>: Sorteador Ltda. · <b>CNPJ</b>: 35.701.316/0001-95<br>
-        <a href="#">Política de Privacidade</a>
-      </div>
-    </footer>
-  </div>
-</div>
-
-<div class="ovl" id="ovl">
-  <div class="modal" id="modal"></div>
-</div>
-
-<div id="sp">
-  <h4>Configuração</h4>
-  <p class="hint">Nome que sai no sorteio. Feche clicando 5x no logo (ou Ctrl+Shift+S).</p>
-  <input type="text" id="spName" placeholder="ex: João Vitor">
-  <div class="row"><input type="checkbox" id="spOn" checked="" style="accent-color:#f97316;width:14px;height:14px"> <span>Ativo</span></div>
-  <div class="btns">
-    <button class="ok" id="spSave">Salvar</button>
-    <button class="off" id="spClose">Fechar</button>
-  </div>
-  <div class="st" id="spSt"></div>
-</div>
-
-
-
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.8s0 3.5-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.
