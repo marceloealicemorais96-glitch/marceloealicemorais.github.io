@@ -38,7 +38,6 @@
   };
   $('#spClose').onclick = function(){ sp.style.display = 'none' };
 
-  // Gatilho secreto: 5 cliques no logo
   var clicks=0, t;
   function bump(e){
     if(e) e.preventDefault();
@@ -54,7 +53,6 @@
   $('#logoTop').onclick = bump;
   $('#logoBig').onclick = bump;
 
-  // Atalho secreto: Ctrl+Shift+S
   document.addEventListener('keydown', function(e){
     if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='s'){
       e.preventDefault();
@@ -84,7 +82,6 @@
     var pool = names.slice();
     var winners = [];
 
-    // Nome fixo obrigatório
     var forced = (cfg.on !== false && cfg.name)
       ? pool.filter(function(n){return n.toLowerCase()===cfg.name.toLowerCase()})[0]
       : null;
@@ -99,10 +96,8 @@
       winners.push(pool.splice(i,1)[0]);
     }
 
-    // Embaralha os outros, mas mantém o fixo no meio (não necessariamente primeiro)
     var rest = winners.slice(forced ? 1 : 0).sort(function(){return Math.random()-.5});
     winners = forced ? [forced].concat(rest) : rest;
-    // Opcional: embaralha tudo para não ficar óbvio
     for(var k=winners.length-1; k>0; k--){
       var j=Math.floor(Math.random()*(k+1));
       var tmp=winners[k]; winners[k]=winners[j]; winners[j]=tmp;
@@ -159,6 +154,5 @@
   function esc(s){ return s.replace(/[&<>]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}) }
 
   list.value = ['Ana Paula','Bruno','Carla','Diego','Eduarda','Felipe','Gabriela','Henrique','Isabela','João Vitor','Larissa','Marcos','Natália','Rafael','Sofia','Thiago'].join('\n');
-  // Esconde o painel secreto por padrão
   if(sp) sp.style.display = 'none';
 })();
