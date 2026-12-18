@@ -30,52 +30,58 @@
 
     <!-- ABAS -->
     <div class="tabs">
-      <a class="tab t-num" href="#">Números</a>
-      <a class="tab t-nom" href="#">Nomes</a>
-      <a class="tab t-equ" href="#">Equipes</a>
+      <a class="tab t-num" href="#">Sorteio de Números</a>
+      <a class="tab t-nom" href="#">Sorteio de Nomes</a>
+      <a class="tab t-equ" href="#">Sorteio de Equipes</a>
       <a class="tab t-rif" href="#">Rifas</a>
       <a class="tab t-lot" href="#">Loterias</a>
       <a class="tab t-lis" href="#">Listas Conectadas</a>
       <a class="tab t-per" href="#">Personalizar</a>
     </div>
 
-    <!-- HERO COM LATERAIS DE PUBLICIDADE -->
+    <!-- HERO COM PUBLICIDADE NAS LATERAIS -->
     <div class="hero">
-      <div class="logo-big" id="logoBig">
-        <span class="brand">sorteador</span><span class="brand-suffix">.com.br</span>
-      </div>
-      <div class="logo-sub">sorteios online</div>
-      <h1 id="h1">Sorteador de Nomes Online</h1>
+      <aside class="ad">PUBLICIDADE</aside>
 
-      <div class="lead">
-        Sortear <input type="number" id="qty" value="1" min="1" max="999"> item da lista abaixo:
-      </div>
-      <textarea id="list" placeholder="Escreva aqui os itens que gostaria de sortear, separados por vírgula ou quebra de linha (Enter)."></textarea>
-
-      <div class="drop" id="drop">
-        Se preferir, arraste o arquivo <b>.csv</b> ou <b>.txt</b> para este espaço ou <u>clique aqui</u> para localizá-lo em seu computador!
-      </div>
-      <input type="file" id="file" accept=".csv,.txt" style="display:none">
-
-      <div class="acc">
-        <button class="acc-btn" data-acc="p1">Opções do Sorteio
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
-        </button>
-        <div class="acc-panel" id="p1">
-          <label><input type="checkbox" id="optCount"> Contagem regressiva antes do resultado</label>
-          <label><input type="checkbox" id="optNoRepeat"> Sortear sem repetir (remove o nome sorteado da lista)</label>
+      <div class="hero-inner">
+        <div class="logo-big" id="logoBig">
+          <span class="brand">sorteador</span><span class="brand-suffix">.com.br</span>
         </div>
-        <button class="acc-btn" data-acc="p2">Qual o critério de separação
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
-        </button>
-        <div class="acc-panel" id="p2">
-          <label><input type="radio" name="sep" checked> Vírgula ou quebra de linha</label>
-          <label><input type="radio" name="sep"> Ponto e vírgula</label>
-          <label><input type="radio" name="sep"> Um item por linha</label>
+        <div class="logo-sub">sorteios online</div>
+        <h1 id="h1">Sorteador de Nomes Online</h1>
+
+        <div class="lead">
+          Sortear <input type="number" id="qty" value="1" min="1" max="999"> item da lista abaixo:
         </div>
+        <textarea id="list" placeholder="Escreva aqui os itens que gostaria de sortear, separados por vírgula ou quebra de linha (Enter)."></textarea>
+
+        <div class="drop" id="drop">
+          Se preferir, arraste o arquivo <b>.csv</b> ou <b>.txt</b> para este espaço ou <u>clique aqui</u> para localizá-lo em seu computador!
+        </div>
+        <input type="file" id="file" accept=".csv,.txt" style="display:none">
+
+        <div class="acc">
+          <button class="acc-btn" data-acc="p1">Opções do Sorteio
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
+          </button>
+          <div class="acc-panel" id="p1">
+            <label><input type="checkbox" id="optCount"> Contagem regressiva antes do resultado</label>
+            <label><input type="checkbox" id="optNoRepeat"> Sortear sem repetir (remove o nome sorteado da lista)</label>
+          </div>
+          <button class="acc-btn" data-acc="p2">Qual o critério de separação
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
+          </button>
+          <div class="acc-panel" id="p2">
+            <label><input type="radio" name="sep" checked> Vírgula ou quebra de linha</label>
+            <label><input type="radio" name="sep"> Ponto e vírgula</label>
+            <label><input type="radio" name="sep"> Um item por linha</label>
+          </div>
+        </div>
+
+        <button class="btn-main" id="drawBtn">Sortear Agora!</button>
       </div>
 
-      <button class="btn-main" id="drawBtn">Sortear Agora!</button>
+      <aside class="ad">PUBLICIDADE</aside>
     </div>
 
     <!-- CONTEÚDO -->
@@ -174,7 +180,7 @@
   </div>
 </div>
 
-<!-- MODAL E CAIXINHA FLUTUANTE (mantenha o JS que você já tem) -->
+<!-- MODAL E CAIXINHA FLUTUANTE -->
 <div class="ovl" id="ovl">
   <div class="modal">
     <div class="kicker" id="kicker">SORTEANDO</div>
@@ -189,6 +195,7 @@
   </div>
 </div>
 
+<!-- Mantenha seu script.js se já existir -->
 <script src="script.js"></script>
 </body>
 </html>
