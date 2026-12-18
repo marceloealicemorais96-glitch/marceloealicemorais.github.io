@@ -9,13 +9,17 @@
 </head>
 <body>
 <div class="wrap">
-    <div class="page">
+  <div class="page">
+
+    <!-- BARRA SUPERIOR -->
     <div class="topbar">
       <button class="menu-btn">
         <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor"><path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/></svg>
         MENU
       </button>
-      <a href="#" class="logo" id="logoTop"><b class="brand">sorteador</b><span class="brand-suffix">.com.br</span></a>
+      <a href="#" class="logo" id="logoTop">
+        <b class="brand">sorteador</b><span class="brand-suffix">.com.br</span>
+      </a>
       <div class="icons">
         <button aria-label="Pesquisar"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button>
         <button aria-label="Idioma"><i class="flag"></i></button>
@@ -24,6 +28,7 @@
       </div>
     </div>
 
+    <!-- ABAS -->
     <div class="tabs">
       <a class="tab t-num" href="#">Números</a>
       <a class="tab t-nom" href="#">Nomes</a>
@@ -34,8 +39,11 @@
       <a class="tab t-per" href="#">Personalizar</a>
     </div>
 
+    <!-- HERO COM LATERAIS DE PUBLICIDADE -->
     <div class="hero">
-      <div class="logo-big" id="logoBig"><span class="brand">sorteador</span><span class="brand-suffix">.com.br</span></div>
+      <div class="logo-big" id="logoBig">
+        <span class="brand">sorteador</span><span class="brand-suffix">.com.br</span>
+      </div>
       <div class="logo-sub">sorteios online</div>
       <h1 id="h1">Sorteador de Nomes Online</h1>
 
@@ -70,6 +78,7 @@
       <button class="btn-main" id="drawBtn">Sortear Agora!</button>
     </div>
 
+    <!-- CONTEÚDO -->
     <main>
       <div class="card">
         <h2>Sorteador de Nomes Online Grátis</h2>
@@ -146,6 +155,7 @@
       </div>
     </main>
 
+    <!-- RODAPÉ -->
     <footer>
       <div class="flinks">
         <a href="#">Sorteio de Números</a><a href="#">Sorteador de Nomes Online</a><a href="#">Sorteio de Equipes</a>
@@ -155,4 +165,30 @@
       <div class="fbot">
         <div class="social">
           <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.8s0 3.5-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.8s0 3.5-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.5 2.2 15.1 2.2 12s0-3.5.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.2a4 4 0 110-8 4 4 0 010 8zm6.5-10.4a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+        </div>
+        <p>© 2009-2026 Sorteador.com.br - Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- MODAL E CAIXINHA FLUTUANTE (mantenha o JS que você já tem) -->
+<div class="ovl" id="ovl">
+  <div class="modal">
+    <div class="kicker" id="kicker">SORTEANDO</div>
+    <div class="roul" id="roul">...</div>
+    <div class="winner" id="winner" style="display:none"></div>
+    <div class="winners-list" id="winnersList"></div>
+    <div class="meta" id="meta"></div>
+    <div class="mbtns">
+      <button class="mbtn p" id="againBtn">Sortear novamente</button>
+      <button class="mbtn s" id="closeBtn">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
