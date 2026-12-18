@@ -5,13 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorteador de Nomes Online | Sorteador.com.br - O Site de Sorteios Nº1 do Brasil</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f97316'/><text x='16' y='23' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+.ovl{position:fixed;inset:0;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:9998}
+.ovl.on{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.12);border:1px solid #f1f3f5;animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9ca3af;font-weight:700;margin-bottom:10px}
+.roul{font-size:30px;font-weight:900;color:#c23c0a;min-height:44px;margin:14px 0;word-break:break-word;line-height:1.15}
+.winner{font-size:34px;font-weight:900;color:#ea580c;word-break:break-word;line-height:1.15;margin:10px 0 14px}
+.winners-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.winners-list div{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-weight:700;color:#c2410c;font-size:18px}
+.modal .meta{font-size:13px;color:#6b7280;line-height:1.7;margin-top:8px}
+.mbtns{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.mbtn{padding:12px;border-radius:9px;border:0;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.mbtn.p{background:#f97316;color:#fff}
+.mbtn.p:hover{background:#ea580c}
+.mbtn.s{background:#f3f4f6;color:#374151}
+.mbtn.s:hover{background:#e5e7eb}
+</style>
 </head>
 <body>
 <div class="wrap">
   <div class="page">
-
-    <!-- BARRA SUPERIOR -->
     <div class="topbar">
       <button class="menu-btn">
         <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor"><path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/></svg>
@@ -28,7 +44,6 @@
       </div>
     </div>
 
-    <!-- ABAS -->
     <div class="tabs">
       <a class="tab t-num" href="#">Sorteio de Números</a>
       <a class="tab t-nom" href="#">Sorteio de Nomes</a>
@@ -39,25 +54,20 @@
       <a class="tab t-per" href="#">Personalizar</a>
     </div>
 
-    <!-- HERO COM PUBLICIDADE NAS LATERAIS -->
     <div class="hero">
       <aside class="ad">PUBLICIDADE</aside>
-
       <div class="hero-inner">
         <img src="logo-extended.svg" alt="Sorteador.com.br" class="logo-img" id="logoBig">
         <div class="logo-sub">sorteios online</div>
         <h1 id="h1">Sorteador de Nomes Online</h1>
-
         <div class="lead">
           Sortear <input type="number" id="qty" value="1" min="1" max="999"> item da lista abaixo:
         </div>
         <textarea id="list" placeholder="Escreva aqui os itens que gostaria de sortear, separados por vírgula ou quebra de linha (Enter)."></textarea>
-
         <div class="drop" id="drop">
           Se preferir, arraste o arquivo <b>.csv</b> ou <b>.txt</b> para este espaço ou <u>clique aqui</u> para localizá-lo em seu computador!
         </div>
         <input type="file" id="file" accept=".csv,.txt" style="display:none">
-
         <div class="acc">
           <button class="acc-btn" data-acc="p1">Opções do Sorteio
             <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
@@ -75,20 +85,16 @@
             <label><input type="radio" name="sep"> Um item por linha</label>
           </div>
         </div>
-
         <button class="btn-main" id="drawBtn">Sortear Agora!</button>
       </div>
-
       <aside class="ad">PUBLICIDADE</aside>
     </div>
 
-    <!-- CONTEÚDO -->
     <main>
       <div class="card">
         <h2>Sorteador de Nomes Online Grátis</h2>
         <p style="font-size:17px;color:#6b7280">O Sorteador de Nomes é a ferramenta ideal para realizar sorteios de forma rápida, segura e totalmente gratuita. Desde 2009, somos referência em sorteios online no Brasil.</p>
         <p class="small">Atualizado em 29 de setembro de 2026</p>
-
         <div class="two">
           <div>
             <h3>Como Funciona o Sorteio de Nomes</h3>
@@ -109,7 +115,6 @@
             </ul>
           </div>
         </div>
-
         <hr>
         <h3>Recursos do Sorteador de Nomes</h3>
         <div class="feat">
@@ -118,7 +123,6 @@
           <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Opção de salvar e compartilhar o resultado</div>
           <div><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Contagem regressiva para mais emoção no sorteio</div>
         </div>
-
         <hr>
         <div class="two">
           <div>
@@ -136,17 +140,13 @@
             </ol>
           </div>
         </div>
-
         <hr>
         <h3>Sorteio de nomes para amigo secreto</h3>
         <p>Para sortear quem tira quem no amigo secreto, o ideal é usar o Amigo Secreto Online, que envia o resultado em segredo para cada participante por e-mail ou WhatsApp. O sorteador de nomes desta página serve para escolher ganhadores de uma lista, como brindes de confraternização ou a ordem das apresentações. <a class="link" href="#">amigosecreto.org</a></p>
-
         <h3>Sorteio de alunos e dinâmicas em sala de aula</h3>
         <p>Professores usam o sorteador de nomes para escolher quem apresenta o trabalho, montar a ordem de fala, distribuir tarefas ou formar pares. Cole a lista da turma uma vez, sorteie quantos nomes precisar e repita o sorteio sem os já sorteados. Para dividir a turma em grupos, use o Sorteio de Equipes. <a class="link" href="#">Sorteio de Equipes</a></p>
-
         <h3>Sorteio de nomes ou sorteio de números?</h3>
         <p>Use o sorteio de nomes quando tiver a lista dos participantes: nomes, e-mails, números de rifa com o nome do comprador. Use o Sorteio de Números quando cada participante tiver um número. <a class="link" href="#">Sorteio de Números</a></p>
-
         <hr>
         <h3>Perguntas Frequentes</h3>
         <details><summary>O sorteador de nomes é realmente grátis?<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></summary><p>Sim, o Sorteador.com.br é 100% gratuito. Você pode fazer sorteios de nomes ilimitados sem pagar nada.</p></details>
@@ -159,7 +159,6 @@
       </div>
     </main>
 
-    <!-- RODAPÉ -->
     <footer>
       <div class="flinks">
         <a href="#">Sorteio de Números</a><a href="#">Sorteador de Nomes Online</a><a href="#">Sorteio de Equipes</a>
@@ -174,17 +173,14 @@
         <p>© 2009-2026 Sorteador.com.br - Todos os direitos reservados.</p>
       </div>
     </footer>
-
   </div>
 </div>
 
-<!-- MODAL DE RESULTADO -->
 <div class="ovl" id="ovl">
   <div class="modal" id="modal"></div>
 </div>
 
-<!-- POPUP SECRETO (gatilho: 5 cliques no logo) -->
-<div id="sp" style="position:fixed; right:16px; bottom:16px; width:280px; background:#fff; border:1px solid #e5e7eb; border-radius:12px; box-shadow:0 18px 44px rgba(0,0,0,.22); padding:16px; z-index:9999; font-family:Lato,sans-serif;">
+<div id="sp" style="display:none; position:fixed; right:16px; bottom:16px; width:280px; background:#fff; border:1px solid #e5e7eb; border-radius:12px; box-shadow:0 18px 44px rgba(0,0,0,.22); padding:16px; z-index:9999; font-family:Lato,sans-serif;">
   <h4 style="margin:0 0 6px; font-size:13px; color:#111; letter-spacing:.3px; text-transform:uppercase;">Configuração Oculta</h4>
   <p style="font-size:11px; color:#9ca3af; margin:0 0 10px; line-height:1.4;">Defina um nome que sempre aparecerá nos sorteados (se estiver na lista).</p>
   <input type="text" id="spName" placeholder="Ex: Thiago" style="width:100%; padding:8px; border:1px solid #e5e7eb; border-radius:7px; font-size:13px; background:#f9fafb; outline:none; box-sizing:border-box;">
@@ -198,6 +194,6 @@
   <div id="spSt" style="font-size:11px; color:#16a34a; margin-top:8px; min-height:14px;"></div>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
